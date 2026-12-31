@@ -1,0 +1,6 @@
+{
+  "appId": "com.gameroom.studio",
+  "appName": "Game Room Studio",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

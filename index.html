@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0" />
+  <meta name="theme-color" content="#090d18" />
+  <title>Game Room Studio</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">G</span><div><strong>GAME ROOM</strong><small>STUDIO · 3D DESIGNER</small></div></div>
+      <button id="reset" class="icon-btn" aria-label="بازنشانی" title="بازنشانی">↺</button>
+    </header>
+    <main>
+      <section class="viewport">
+        <div id="scene"></div>
+        <div class="scene-label"><span class="live-dot"></span> نمای سه‌بعدی زنده</div>
+        <div class="camera-hint">برای چرخش، صفحه را بکشید · برای زوم، دو انگشت</div>
+        <div class="view-actions">
+          <button id="homeView" class="glass-btn">⌂ نمای اصلی</button>
+          <button id="toggleGrid" class="glass-btn active">▦ شبکه</button>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><span class="eyebrow">WORKSPACE</span><h1>طراحی اتاق گیمینگ</h1></div><span class="status">● آماده</span></div>
+        <nav class="tabs">
+          <button class="tab active" data-tab="objects">وسایل</button>
+          <button class="tab" data-tab="room">فضای اتاق</button>
+          <button class="tab" data-tab="lighting">نورپردازی</button>
+        </nav>
+        <div id="objects" class="tab-content active">
+          <div class="section-title"><span>افزودن تجهیزات</span><small>ADD OBJECTS</small></div>
+          <div class="object-grid">
+            <button class="object-card" data-add="desk"><span class="obj-icon">▰</span><b>میز گیمینگ</b><small>DESK</small></button>
+            <button class="object-card" data-add="chair"><span class="obj-icon">♜</span><b>صندلی</b><small>CHAIR</small></button>
+            <button class="object-card" data-add="monitor"><span class="obj-icon">▣</span><b>مانیتور</b><small>MONITOR</small></button>
+            <button class="object-card" data-add="pc"><span class="obj-icon">▥</span><b>کیس کامپیوتر</b><small>PC CASE</small></button>
+            <button class="object-card" data-add="sofa"><span class="obj-icon">▱</span><b>مبل</b><small>SOFA</small></button>
+            <button class="object-card" data-add="plant"><span class="obj-icon">♣</span><b>گیاه</b><small>PLANT</small></button>
+            <button class="object-card" data-add="shelf"><span class="obj-icon">▤</span><b>قفسه</b><small>SHELF</small></button>
+            <button class="object-card" data-add="bed"><span class="obj-icon">▰</span><b>تخت</b><small>BED</small></button>
+            <button class="object-card" data-add="keyboard"><span class="obj-icon">⌨</span><b>کیبورد RGB</b><small>KEYBOARD</small></button>
+            <button class="object-card" data-add="mouse"><span class="obj-icon">◉</span><b>ماوس</b><small>MOUSE</small></button>
+            <button class="object-card" data-add="headset"><span class="obj-icon">♬</span><b>هدست</b><small>HEADSET</small></button>
+            <button class="object-card" data-add="console"><span class="obj-icon">▣</span><b>کنسول</b><small>CONSOLE</small></button>
+            <button class="object-card" data-add="lamp"><span class="obj-icon">♙</span><b>چراغ ایستاده</b><small>FLOOR LAMP</small></button>
+          </div>
+          <div class="save-row"><button id="saveDesign" class="mini-btn">ذخیره طرح</button><button id="loadDesign" class="mini-btn">بارگذاری طرح</button></div>
+          <div class="selected-row"><span id="selectedName">هیچ وسیله‌ای انتخاب نشده</span><div><button id="rotate" class="mini-btn">⟳ چرخش</button><button id="delete" class="mini-btn danger">حذف</button></div></div>
+        </div>
+        <div id="room" class="tab-content">
+          <div class="section-title"><span>ظاهر محیط</span><small>ROOM MATERIALS</small></div>
+          <label class="control-label">رنگ دیوار</label><div class="swatches" id="wallColors"><button class="swatch chosen" data-color="#202b40" style="--sw:#202b40"></button><button class="swatch" data-color="#34343d" style="--sw:#34343d"></button><button class="swatch" data-color="#243a39" style="--sw:#243a39"></button><button class="swatch" data-color="#463044" style="--sw:#463044"></button><button class="swatch" data-color="#d0d2d8" style="--sw:#d0d2d8"></button></div>
+          <label class="control-label">رنگ کف</label><div class="swatches" id="floorColors"><button class="swatch chosen" data-color="#343a48" style="--sw:#343a48"></button><button class="swatch" data-color="#654b3b" style="--sw:#654b3b"></button><button class="swatch" data-color="#1c2430" style="--sw:#1c2430"></button><button class="swatch" data-color="#777b83" style="--sw:#777b83"></button></div>
+          <label class="control-label">ابعاد اتاق <output id="roomSizeLabel">۶ × ۵ متر</output></label><input id="roomSize" type="range" min="4" max="8" value="6" step="1" />
+        </div>
+        <div id="lighting" class="tab-content">
+          <div class="section-title"><span>نورپردازی حرفه‌ای</span><small>RGB LIGHTING</small></div>
+          <label class="control-label">رنگ نور RGB</label><div class="swatches" id="lightColors"><button class="swatch chosen" data-color="#397bff" style="--sw:#397bff"></button><button class="swatch" data-color="#a855f7" style="--sw:#a855f7"></button><button class="swatch" data-color="#00d7b0" style="--sw:#00d7b0"></button><button class="swatch" data-color="#ff3d82" style="--sw:#ff3d82"></button><button class="swatch" data-color="#ff9d38" style="--sw:#ff9d38"></button></div>
+          <label class="control-label">شدت نور <output id="intensityLabel">۷۰٪</output></label><input id="intensity" type="range" min="0" max="100" value="70" />
+          <div class="toggle-line"><span>نور مخفی سقف</span><label class="switch"><input id="ceilingGlow" type="checkbox" checked><i></i></label></div>
+        </div>
+        <footer class="bottom-note">GAME ROOM STUDIO <span>DESIGN YOUR SPACE</span></footer>
+      </section>
+    </main>
+    <div id="notice" class="notice" role="status"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
