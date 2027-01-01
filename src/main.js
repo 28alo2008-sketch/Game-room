@@ -67,4 +67,5 @@ function saveDesign(){const names={desk:'میز گیمینگ',monitor:'مانی�
 /* GAME_ROOM_STUDIO_V3 */
 window.GameRoomStudio={THREE,scene,camera,renderer,controls,items,creators,select,getSelected:()=>selected,get roomW(){return roomW},get roomD(){return roomD},setRoomSize:(w,d)=>{roomW=w;roomD=d;buildRoom()},wallMat,floorMat,get rgbColor(){return rgbColor},set rgbColor(v){rgbColor=v;fill.color.setHex(v);glow.color.setHex(v)},get lightPower(){return lightPower},set lightPower(v){lightPower=v;glow.intensity=v*55},get glow(){return glow},notify};
 import('./upgrade.js').catch(e=>console.error(e));
+import('./realistic.js').catch(e=>console.error('Realistic layer:',e));
 
